@@ -151,11 +151,11 @@ weather-app/
 - [x] 폰트 로딩 (`next/font` - Playfair Display, IBM Plex Sans, IBM Plex Mono)
 - [x] `lib/motion.ts` - Motion 애니메이션 프리셋
 
-### Phase 3: 타입 & 상수 정의
-- [ ] `types/weather.ts` - WeatherData, ForecastData 타입
-- [ ] `types/city.ts` - City 타입
-- [ ] `lib/constants/cities.ts` - 주요 도시 20개 (서울, 도쿄, 뉴욕 등)
-- [ ] 날씨별 색상 매핑
+### Phase 3: 타입 & 상수 정의 ✅
+- [x] `types/weather.ts` - WeatherData, ForecastData 타입
+- [x] `types/city.ts` - City 타입
+- [x] `lib/constants/cities.ts` - 주요 도시 20개 (서울, 도쿄, 뉴욕 등)
+- [x] 날씨별 색상 매핑
 
 ### Phase 4: 유틸리티 함수
 - [ ] `lib/three/coordinates.ts` - latLonToVector3 함수
