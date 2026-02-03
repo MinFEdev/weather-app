@@ -13,7 +13,6 @@ import { useCameraStore } from '@/stores/use-camera-store';
 import { useUIStore } from '@/stores/use-ui-store';
 import { Earth } from './earth/earth';
 import { Atmosphere } from './earth/atmosphere';
-import { Clouds } from './earth/clouds';
 import { LoadingSpinner } from '@/components/layout/loading-state';
 
 interface SceneProps {
@@ -71,26 +70,19 @@ function CameraController() {
   );
 }
 
-// 조명 설정
+// 조명 설정 (균일 조명 - 낮/밤 효과 없음)
 function Lighting() {
   return (
     <>
-      {/* 환경광 - 전체적인 부드러운 조명 */}
-      <ambientLight intensity={0.15} color="#c9a85c" />
+      {/* 주 환경광 - 전체적으로 균일하게 */}
+      <ambientLight intensity={1.2} color="#ffffff" />
 
-      {/* 주 조명 - 태양광 시뮬레이션 */}
-      <directionalLight
-        position={[5, 3, 5]}
-        intensity={1.5}
+      {/* 반구광 - 하늘/땅 색상 그라데이션으로 자연스러운 입체감 */}
+      <hemisphereLight
         color="#fff5e6"
-        castShadow
+        groundColor="#4a8fa8"
+        intensity={0.6}
       />
-
-      {/* 보조 조명 - 그림자 부분을 살짝 밝게 */}
-      <directionalLight position={[-5, -3, -5]} intensity={0.3} color="#4a8fa8" />
-
-      {/* 포인트 라이트 - 약간의 반사광 */}
-      <pointLight position={[0, 5, 0]} intensity={0.2} color="#e5c76b" />
     </>
   );
 }
@@ -110,6 +102,35 @@ function SpaceBackground() {
   );
 }
 
+// 지구본 + 마커 그룹 (함께 회전)
+function EarthGroup({
+  autoRotate,
+  children,
+}: {
+  autoRotate: boolean;
+  children?: React.ReactNode;
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+  const rotationSpeed = 0.001;
+
+  useFrame((_, delta) => {
+    if (groupRef.current && autoRotate) {
+      groupRef.current.rotation.y += rotationSpeed * delta * 60;
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      <Earth autoRotate={false} />
+      <Atmosphere />
+      {/* 구름은 그룹 회전 대비 상대적으로 느리게 보이도록 역방향 회전 */}
+      {/* <Clouds autoRotate={true} rotationSpeed={-0.0007} /> */}
+      {/* 마커들도 지구본과 함께 회전 */}
+      {children}
+    </group>
+  );
+}
+
 // 3D 씬 내용물
 function SceneContent({ children }: { children?: React.ReactNode }) {
   const { autoRotate } = useCameraStore();
@@ -125,15 +146,8 @@ function SceneContent({ children }: { children?: React.ReactNode }) {
       <SpaceBackground />
       <CameraController />
 
-      {/* 지구본 그룹 */}
-      <group>
-        <Earth autoRotate={autoRotate} />
-        <Atmosphere />
-        <Clouds autoRotate={autoRotate} />
-      </group>
-
-      {/* 추가 마커 등 */}
-      {children}
+      {/* 지구본 그룹 (마커 포함) */}
+      <EarthGroup autoRotate={autoRotate}>{children}</EarthGroup>
     </>
   );
 }
