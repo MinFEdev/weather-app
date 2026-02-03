@@ -6,8 +6,7 @@
  */
 
 import { useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
-import { AnimatePresence, m } from 'motion/react';
+import { m } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { Scene } from '@/components/three/scene';
 import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
@@ -16,7 +15,7 @@ import { Sidebar } from '@/components/layout/sidebar';
 import { MobileBottomSheet } from '@/components/layout/mobile-nav';
 import { WeatherCard } from '@/components/weather/weather-card';
 import { ForecastList } from '@/components/weather/forecast-list';
-import { LoadingSpinner, WeatherCardSkeleton, ForecastListSkeleton } from '@/components/layout/loading-state';
+import { WeatherCardSkeleton, ForecastListSkeleton } from '@/components/layout/loading-state';
 import { ErrorState } from '@/components/layout/error-state';
 import { CITIES } from '@/lib/constants/cities';
 import { useWeatherStore } from '@/stores/use-weather-store';
@@ -25,8 +24,7 @@ import { useCameraStore } from '@/stores/use-camera-store';
 import { useGeolocation } from '@/hooks/use-geolocation';
 import { useWeather } from '@/hooks/use-weather';
 import { useForecast } from '@/hooks/use-forecast';
-import { groupForecastByDay } from '@/lib/weather-helpers';
-import { fadeInUp, slideInFromRight } from '@/lib/motion';
+import { fadeInUp } from '@/lib/motion';
 import type { City } from '@/types/city';
 import type { WeatherData } from '@/types/weather';
 
@@ -35,10 +33,8 @@ interface MainContentProps {
 }
 
 export function MainContent({ initialWeatherData }: MainContentProps) {
-  const router = useRouter();
-
   // 스토어
-  const { selectedCity, setSelectedCity, setWeatherData, getWeatherData } = useWeatherStore();
+  const { selectedCity, setSelectedCity, setWeatherData } = useWeatherStore();
   const { isSidebarOpen } = useUIStore();
   const { focusOnCity } = useCameraStore();
 
@@ -49,7 +45,7 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
   const { weather, isLoading: isWeatherLoading, error: weatherError } = useWeather(
     selectedCity ? { lat: selectedCity.lat, lon: selectedCity.lon } : undefined
   );
-  const { forecast, dailyForecast, isLoading: isForecastLoading, error: forecastError } = useForecast(
+  const { dailyForecast, isLoading: isForecastLoading, error: forecastError } = useForecast(
     selectedCity ? { lat: selectedCity.lat, lon: selectedCity.lon } : undefined
   );
 
@@ -74,22 +70,11 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
     [setSelectedCity, focusOnCity]
   );
 
-  // 도시 상세 페이지 이동
-  const handleCityClick = useCallback(
-    (city: City) => {
-      setSelectedCity(city);
-      focusOnCity(city.lat, city.lon);
-      // 상세 페이지로 이동하려면 주석 해제
-      // router.push(`/city/${city.id}`);
-    },
-    [setSelectedCity, focusOnCity]
-  );
-
   return (
     <div className="min-h-screen bg-space overflow-hidden">
       {/* 3D 씬 */}
       <Scene>
-        <CityMarkers cities={CITIES} onCityClick={handleCityClick} />
+        <CityMarkers cities={CITIES} />
         <CurrentLocationMarker />
       </Scene>
 
@@ -105,53 +90,44 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
         <MobileBottomSheet onCitySelect={handleCitySelect} />
 
         {/* 날씨 정보 패널 */}
-        <AnimatePresence mode="wait">
-          {selectedCity && (
-            <m.div
-              key={selectedCity.id}
-              className={cn(
-                'fixed top-20 flex flex-col gap-4 overflow-y-auto',
-                // 모바일: 전체 너비, 바텀 탭 바 위에 위치
-                'left-2 right-2 bottom-20 w-auto',
-                // 데스크톱: 오른쪽 고정, 320px 너비
-                'md:left-auto md:right-4 md:bottom-4 md:w-80',
-                isSidebarOpen && 'lg:right-4'
-              )}
-              variants={slideInFromRight}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-            >
-              {/* 현재 날씨 카드 */}
-              {isWeatherLoading ? (
-                <WeatherCardSkeleton />
-              ) : weatherError ? (
-                <ErrorState
-                  type="api"
-                  message={weatherError.message}
-                />
-              ) : weather ? (
-                <m.div variants={fadeInUp}>
-                  <WeatherCard city={selectedCity} weather={weather} />
-                </m.div>
-              ) : null}
+        {selectedCity && (
+          <div
+            key={selectedCity.id}
+            className={cn(
+              'fixed top-20 flex flex-col gap-4 overflow-y-auto z-20',
+              'animate-slide-in-right',
+              // 모바일: 전체 너비, 바텀 탭 바 위에 위치
+              'left-2 right-2 bottom-20 w-auto',
+              // 데스크톱: 오른쪽 고정, 320px 너비
+              'md:left-auto md:right-4 md:bottom-4 md:w-80',
+              isSidebarOpen && 'lg:right-4'
+            )}
+          >
+            {/* 현재 날씨 카드 */}
+            {isWeatherLoading || !weather ? (
+              <WeatherCardSkeleton />
+            ) : weatherError ? (
+              <ErrorState
+                type="api"
+                message={weatherError.message}
+              />
+            ) : (
+              <WeatherCard city={selectedCity} weather={weather} />
+            )}
 
-              {/* 5일 예보 */}
-              {isForecastLoading ? (
-                <ForecastListSkeleton />
-              ) : forecastError ? (
-                <ErrorState
-                  type="api"
-                  message={forecastError.message}
-                />
-              ) : dailyForecast && dailyForecast.length > 0 ? (
-                <m.div variants={fadeInUp}>
-                  <ForecastList forecasts={dailyForecast} />
-                </m.div>
-              ) : null}
-            </m.div>
-          )}
-        </AnimatePresence>
+            {/* 5일 예보 */}
+            {isForecastLoading || !dailyForecast || dailyForecast.length === 0 ? (
+              <ForecastListSkeleton />
+            ) : forecastError ? (
+              <ErrorState
+                type="api"
+                message={forecastError.message}
+              />
+            ) : (
+              <ForecastList forecasts={dailyForecast} />
+            )}
+          </div>
+        )}
 
         {/* 선택된 도시가 없을 때 안내 */}
         {!selectedCity && (

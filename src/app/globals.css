@@ -355,3 +355,21 @@
     }
   }
 }
+
+/* ========================================
+   패널 슬라이드 애니메이션
+   ======================================== */
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.3s ease-out forwards;
+}
