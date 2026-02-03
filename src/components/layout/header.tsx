@@ -93,7 +93,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
               variant="ghost"
               size="icon"
               onClick={toggleSidebar}
-              className="text-starlight hover:bg-white/10"
+              className="hidden md:flex text-starlight hover:bg-white/10"
               aria-label={isSidebarOpen ? '사이드바 닫기' : '사이드바 열기'}
             >
               {isSidebarOpen ? (

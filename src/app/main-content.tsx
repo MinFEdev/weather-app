@@ -8,6 +8,7 @@
 import { useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, m } from 'motion/react';
+import { cn } from '@/lib/utils';
 import { Scene } from '@/components/three/scene';
 import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
 import { Header } from '@/components/layout/header';
@@ -108,9 +109,14 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
           {selectedCity && (
             <m.div
               key={selectedCity.id}
-              className={`fixed top-20 right-4 bottom-4 w-80 flex flex-col gap-4 overflow-y-auto ${
-                isSidebarOpen ? 'lg:right-4' : 'right-4'
-              }`}
+              className={cn(
+                'fixed top-20 flex flex-col gap-4 overflow-y-auto',
+                // 모바일: 전체 너비, 바텀 탭 바 위에 위치
+                'left-2 right-2 bottom-20 w-auto',
+                // 데스크톱: 오른쪽 고정, 320px 너비
+                'md:left-auto md:right-4 md:bottom-4 md:w-80',
+                isSidebarOpen && 'lg:right-4'
+              )}
               variants={slideInFromRight}
               initial="hidden"
               animate="visible"

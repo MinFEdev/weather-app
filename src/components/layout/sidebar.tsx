@@ -44,7 +44,7 @@ export function Sidebar({ onCitySelect, className }: SidebarProps) {
       {isSidebarOpen && (
         <m.aside
           className={cn(
-            'fixed left-0 top-16 bottom-0 w-72 z-40',
+            'hidden md:block fixed left-0 top-16 bottom-0 w-72 z-40',
             'glass-panel rounded-none border-l-0 border-b-0',
             'overflow-y-auto scrollbar-thin scrollbar-thumb-white/10',
             className
