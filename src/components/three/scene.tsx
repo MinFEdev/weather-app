@@ -113,9 +113,41 @@ function EarthGroup({
   const groupRef = useRef<THREE.Group>(null);
   const rotationSpeed = 0.001;
 
+  const {
+    targetEarthRotation,
+    setEarthRotation,
+    setTargetEarthRotation,
+  } = useCameraStore();
+
   useFrame((_, delta) => {
-    if (groupRef.current && autoRotate) {
+    if (!groupRef.current) return;
+
+    // 타겟 회전이 있으면 부드럽게 이동
+    if (targetEarthRotation !== null) {
+      const current = groupRef.current.rotation.y;
+      let target = targetEarthRotation;
+
+      // 최단 경로로 회전하도록 조정
+      let diff = target - current;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      target = current + diff;
+
+      // 부드러운 보간
+      const newRotation = THREE.MathUtils.lerp(current, target, 0.05);
+      groupRef.current.rotation.y = newRotation;
+      setEarthRotation(newRotation);
+
+      // 거의 도달하면 애니메이션 종료
+      if (Math.abs(diff) < 0.01) {
+        groupRef.current.rotation.y = targetEarthRotation;
+        setEarthRotation(targetEarthRotation);
+        setTargetEarthRotation(null);
+      }
+    } else if (autoRotate) {
+      // 자동 회전
       groupRef.current.rotation.y += rotationSpeed * delta * 60;
+      setEarthRotation(groupRef.current.rotation.y);
     }
   });
 

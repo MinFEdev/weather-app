@@ -32,6 +32,8 @@ export function CityMarker({
 }: CityMarkerProps) {
   const markerRef = useRef<THREE.Mesh>(null);
   const glowRef = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
+  const outerGlowRef = useRef<THREE.Mesh>(null);
   const [isHovered, setIsHovered] = useState(false);
 
   const { focusOnCity } = useCameraStore();
@@ -54,11 +56,12 @@ export function CityMarker({
 
   const isSelected = selectedCity?.id === city.id;
 
-  // 호버 애니메이션
+  // 호버/선택 애니메이션
   useFrame(({ clock }) => {
     if (markerRef.current) {
-      // 호버/선택 시 스케일 업
-      const targetScale = isHovered || isSelected ? 1.5 : 1;
+      // 선택 시 더 큰 스케일 + 바운스 효과
+      const bounce = isSelected ? 0.1 * Math.sin(clock.elapsedTime * 4) : 0;
+      const targetScale = isSelected ? 2 + bounce : isHovered ? 1.5 : 1;
       markerRef.current.scale.lerp(
         new THREE.Vector3(targetScale, targetScale, targetScale),
         0.1
@@ -68,12 +71,25 @@ export function CityMarker({
     if (glowRef.current) {
       // 글로우 펄스 효과
       const pulse = 1 + 0.3 * Math.sin(clock.elapsedTime * 2);
-      const baseScale = isHovered || isSelected ? 3 : 2;
+      const baseScale = isSelected ? 4 : isHovered ? 3 : 2;
       glowRef.current.scale.setScalar(baseScale * pulse);
 
       // 글로우 투명도
       const material = glowRef.current.material as THREE.MeshBasicMaterial;
-      material.opacity = (isHovered || isSelected ? 0.6 : 0.3) * (0.5 + 0.5 * pulse);
+      material.opacity = (isSelected ? 0.8 : isHovered ? 0.6 : 0.3) * (0.5 + 0.5 * pulse);
+    }
+
+    // 선택된 마커 링 회전 애니메이션
+    if (ringRef.current && isSelected) {
+      ringRef.current.rotation.z = clock.elapsedTime * 2;
+    }
+
+    // 외곽 글로우 (선택 시만)
+    if (outerGlowRef.current) {
+      const pulse = 1 + 0.5 * Math.sin(clock.elapsedTime * 3);
+      outerGlowRef.current.scale.setScalar(5 * pulse);
+      const material = outerGlowRef.current.material as THREE.MeshBasicMaterial;
+      material.opacity = 0.4 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 3));
     }
   });
 
@@ -102,6 +118,35 @@ export function CityMarker({
 
   return (
     <group position={position}>
+      {/* 외곽 글로우 (선택 시만) */}
+      {isSelected && (
+        <mesh ref={outerGlowRef}>
+          <sphereGeometry args={[0.03, 16, 16]} />
+          <meshBasicMaterial
+            color="#ffffff"
+            transparent
+            opacity={0.4}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
+
+      {/* 회전 링 (선택 시만) */}
+      {isSelected && (
+        <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.06, 0.08, 32]} />
+          <meshBasicMaterial
+            color="#ffffff"
+            transparent
+            opacity={0.9}
+            side={THREE.DoubleSide}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
+
       {/* 글로우 효과 */}
       <mesh ref={glowRef}>
         <sphereGeometry args={[0.03, 16, 16]} />
@@ -123,9 +168,9 @@ export function CityMarker({
       >
         <sphereGeometry args={[0.025, 16, 16]} />
         <meshStandardMaterial
-          color={markerColor}
-          emissive={markerColor}
-          emissiveIntensity={isHovered || isSelected ? 0.8 : 0.4}
+          color={isSelected ? '#ffffff' : markerColor}
+          emissive={isSelected ? '#ffffff' : markerColor}
+          emissiveIntensity={isSelected ? 1.2 : isHovered ? 0.8 : 0.4}
           roughness={0.3}
           metalness={0.5}
         />
@@ -133,7 +178,7 @@ export function CityMarker({
 
       {/* 라벨 (호버 또는 선택 시 표시) */}
       {(isHovered || isSelected) && (
-        <MarkerLabel city={city} offset={[0, 0.08, 0]} />
+        <MarkerLabel city={city} offset={[0, 0.12, 0]} />
       )}
     </group>
   );

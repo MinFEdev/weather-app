@@ -20,6 +20,7 @@ import { ErrorState } from '@/components/layout/error-state';
 import { CITIES } from '@/lib/constants/cities';
 import { useWeatherStore } from '@/stores/use-weather-store';
 import { useUIStore } from '@/stores/use-ui-store';
+import { useCameraStore } from '@/stores/use-camera-store';
 import { useGeolocation } from '@/hooks/use-geolocation';
 import { useWeather } from '@/hooks/use-weather';
 import { useForecast } from '@/hooks/use-forecast';
@@ -38,6 +39,7 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
   // 스토어
   const { selectedCity, setSelectedCity, setWeatherData, getWeatherData } = useWeatherStore();
   const { isSidebarOpen } = useUIStore();
+  const { focusOnCity } = useCameraStore();
 
   // 위치 정보
   const { requestLocation } = useGeolocation();
@@ -66,18 +68,20 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
   const handleCitySelect = useCallback(
     (city: City) => {
       setSelectedCity(city);
+      focusOnCity(city.lat, city.lon);
     },
-    [setSelectedCity]
+    [setSelectedCity, focusOnCity]
   );
 
   // 도시 상세 페이지 이동
   const handleCityClick = useCallback(
     (city: City) => {
       setSelectedCity(city);
+      focusOnCity(city.lat, city.lon);
       // 상세 페이지로 이동하려면 주석 해제
       // router.push(`/city/${city.id}`);
     },
-    [setSelectedCity]
+    [setSelectedCity, focusOnCity]
   );
 
   return (
