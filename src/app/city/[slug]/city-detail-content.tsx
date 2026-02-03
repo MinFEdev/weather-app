@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import { GlassPanel } from '@/components/layout/glass-panel';
 import { WeatherCard } from '@/components/weather/weather-card';
 import { ForecastList } from '@/components/weather/forecast-list';
+import { HourlyForecast } from '@/components/weather/hourly-forecast';
+import { TemperatureChart } from '@/components/weather/temperature-chart';
 import { ErrorState } from '@/components/layout/error-state';
 import { useWeatherStore } from '@/stores/use-weather-store';
 import { groupForecastByDay } from '@/lib/weather-helpers';
@@ -97,9 +99,9 @@ export function CityDetailContent({
           animate="visible"
         >
           {/* 현재 날씨 */}
-          <m.div className="lg:col-span-2" variants={staggerItem}>
+          <m.div className="min-w-0 lg:col-span-2" variants={staggerItem}>
             {weather ? (
-              <WeatherCard city={city} weather={weather} className="max-w-none" />
+              <WeatherCard city={city} weather={weather} className="max-w-none" showDetailLink={false} />
             ) : (
               <ErrorState
                 type="api"
@@ -109,7 +111,7 @@ export function CityDetailContent({
           </m.div>
 
           {/* 5일 예보 */}
-          <m.div variants={staggerItem}>
+          <m.div className="min-w-0" variants={staggerItem}>
             {dailyForecasts.length > 0 ? (
               <ForecastList forecasts={dailyForecasts} />
             ) : (
@@ -120,8 +122,35 @@ export function CityDetailContent({
             )}
           </m.div>
 
-          {/* 추가 정보 */}
-          <m.div className="md:col-span-2 lg:col-span-3" variants={staggerItem}>
+          {/* 시간별 예보 */}
+          <m.div className="min-w-0 md:col-span-2 lg:col-span-2" variants={staggerItem}>
+            {forecast ? (
+              <HourlyForecast
+                forecasts={forecast.list}
+                timezone={forecast.city.timezone}
+              />
+            ) : (
+              <ErrorState
+                type="api"
+                message="시간별 예보를 불러올 수 없습니다."
+              />
+            )}
+          </m.div>
+
+          {/* 온도 변화 차트 */}
+          <m.div className="min-w-0" variants={staggerItem}>
+            {dailyForecasts.length > 0 ? (
+              <TemperatureChart forecasts={dailyForecasts} />
+            ) : (
+              <ErrorState
+                type="api"
+                message="온도 데이터를 불러올 수 없습니다."
+              />
+            )}
+          </m.div>
+
+          {/* 도시 정보 */}
+          <m.div className="min-w-0 md:col-span-2 lg:col-span-3" variants={staggerItem}>
             <GlassPanel variant="card" className="p-6">
               <h2 className="font-display text-xl text-starlight mb-4">
                 도시 정보

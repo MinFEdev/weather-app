@@ -47,12 +47,14 @@ interface WeatherCardProps {
   city: City;
   weather: WeatherData;
   className?: string;
+  /** 상세페이지 링크 표시 여부 (기본값: true) */
+  showDetailLink?: boolean;
 }
 
 /**
  * 메인 날씨 카드 컴포넌트
  */
-export function WeatherCard({ city, weather, className }: WeatherCardProps) {
+export function WeatherCard({ city, weather, className, showDetailLink = true }: WeatherCardProps) {
   const { temperatureUnit } = useUIStore();
 
   const condition = getWeatherCondition(weather.weather[0].id);
@@ -225,20 +227,22 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
         </m.div>
 
         {/* 상세페이지 링크 */}
-        <m.div className="mt-4" variants={fadeInUp}>
-          <Link
-            href={`/city/${city.id}`}
-            className={cn(
-              'flex items-center justify-center gap-2 w-full py-2.5 rounded-lg',
-              'bg-brass/10 border border-brass/30',
-              'text-brass text-sm font-medium',
-              'hover:bg-brass/20 transition-colors'
-            )}
-          >
-            상세 날씨 보기
-            <ChevronRight className="w-4 h-4" />
-          </Link>
-        </m.div>
+        {showDetailLink && (
+          <m.div className="mt-4" variants={fadeInUp}>
+            <Link
+              href={`/city/${city.id}`}
+              className={cn(
+                'flex items-center justify-center gap-2 w-full py-2.5 rounded-lg',
+                'bg-brass/10 border border-brass/30',
+                'text-brass text-sm font-medium',
+                'hover:bg-brass/20 transition-colors'
+              )}
+            >
+              상세 날씨 보기
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </m.div>
+        )}
       </GlassPanel>
     </m.div>
   );
