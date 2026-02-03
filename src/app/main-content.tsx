@@ -12,6 +12,7 @@ import { Scene } from '@/components/three/scene';
 import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
 import { Header } from '@/components/layout/header';
 import { Sidebar } from '@/components/layout/sidebar';
+import { MobileBottomSheet } from '@/components/layout/mobile-nav';
 import { WeatherCard } from '@/components/weather/weather-card';
 import { ForecastList } from '@/components/weather/forecast-list';
 import { LoadingSpinner, WeatherCardSkeleton, ForecastListSkeleton } from '@/components/layout/loading-state';
@@ -92,8 +93,11 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
         {/* 헤더 */}
         <Header onCitySelect={handleCitySelect} />
 
-        {/* 사이드바 */}
+        {/* 사이드바 (데스크톱) */}
         <Sidebar onCitySelect={handleCitySelect} />
+
+        {/* 모바일 바텀시트 */}
+        <MobileBottomSheet onCitySelect={handleCitySelect} />
 
         {/* 날씨 정보 패널 */}
         <AnimatePresence mode="wait">
@@ -142,13 +146,18 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
         {/* 선택된 도시가 없을 때 안내 */}
         {!selectedCity && (
           <motion.div
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-3"
+            className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-3"
             variants={fadeInUp}
             initial="hidden"
             animate="visible"
           >
             <p className="text-sm text-starlight text-center">
-              지구본의 도시 마커를 클릭하거나 사이드바에서 도시를 선택하세요
+              <span className="hidden md:inline">
+                지구본의 도시 마커를 클릭하거나 사이드바에서 도시를 선택하세요
+              </span>
+              <span className="md:hidden">
+                하단 메뉴에서 도시를 선택하세요
+              </span>
             </p>
           </motion.div>
         )}

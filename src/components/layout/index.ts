@@ -5,6 +5,7 @@
 export { GlassPanel } from './glass-panel';
 export { Header } from './header';
 export { Sidebar, SidebarSkeleton } from './sidebar';
+export { MobileBottomSheet } from './mobile-nav';
 export {
   LoadingSpinner,
   PulseIndicator,
