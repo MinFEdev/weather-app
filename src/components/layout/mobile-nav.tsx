@@ -8,7 +8,7 @@
 import { useState, useCallback } from 'react';
 import { m, AnimatePresence, useDragControls, PanInfo } from 'motion/react';
 import Link from 'next/link';
-import { Search, MapPin, Settings, ChevronRight } from 'lucide-react';
+import { MapPin, ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { slideInFromBottom, fadeIn, staggerContainer, staggerItem } from '@/lib/motion';
 import { useUIStore } from '@/stores/use-ui-store';
@@ -69,7 +69,7 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
     <>
       {/* 하단 탭 바 (항상 표시) */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-panel rounded-none border-b-0 border-x-0 safe-area-inset-bottom">
-        <div className="flex items-center justify-around h-16 px-4">
+        <div className="flex items-center justify-center h-16 px-4">
           <Button
             variant="ghost"
             size="icon"
@@ -78,24 +78,6 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
           >
             <MapPin className="w-5 h-5" />
             <span className="sr-only">도시 목록</span>
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-starlight hover:bg-white/10"
-          >
-            <Search className="w-5 h-5" />
-            <span className="sr-only">검색</span>
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-starlight hover:bg-white/10"
-          >
-            <Settings className="w-5 h-5" />
-            <span className="sr-only">설정</span>
           </Button>
         </div>
       </div>

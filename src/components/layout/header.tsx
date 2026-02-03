@@ -13,7 +13,6 @@ import {
   X,
   MapPin,
   Thermometer,
-  Settings,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fadeIn, fadeInDown, scaleIn } from '@/lib/motion';
@@ -196,32 +195,6 @@ export function Header({ onCitySelect, className }: HeaderProps) {
               </TooltipContent>
             </Tooltip>
 
-            {/* 모바일 검색 버튼 */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden text-starlight hover:bg-white/10"
-              aria-label="검색"
-            >
-              <Search className="w-5 h-5" />
-            </Button>
-
-            {/* 설정 */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="text-starlight hover:bg-white/10"
-                >
-                  <Settings className="w-5 h-5" />
-                  <span className="sr-only">설정</span>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>설정</p>
-              </TooltipContent>
-            </Tooltip>
           </div>
         </div>
       </m.header>
