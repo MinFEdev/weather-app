@@ -125,25 +125,25 @@ weather-app/
 
 ## 구현 단계 (13 Phases)
 
-### Phase 1: 프로젝트 초기화
-- [ ] Next.js 16 프로젝트 생성 (TypeScript, Tailwind, App Router, pnpm)
+### Phase 1: 프로젝트 초기화 ✅
+- [x] Next.js 16 프로젝트 생성 (TypeScript, Tailwind, App Router, pnpm)
   ```bash
   pnpm create next-app@latest weather-app --typescript --tailwind --app --use-pnpm
   ```
-- [ ] 의존성 설치
+- [x] 의존성 설치
   ```bash
   pnpm add three @react-three/fiber @react-three/drei
   pnpm add -D @types/three
   pnpm add zustand swr motion date-fns
   pnpm add react-hook-form zod @hookform/resolvers
   ```
-- [ ] shadcn/ui 초기화 + 컴포넌트 추가
+- [x] shadcn/ui 초기화 + 컴포넌트 추가
   ```bash
   pnpm dlx shadcn@latest init
   pnpm dlx shadcn@latest add button card input skeleton tooltip dialog
   ```
-- [ ] `.env.local` 환경 변수 설정 (OpenWeatherMap API 키)
-- [ ] 텍스처 파일 다운로드 → `public/textures/`
+- [x] `.env.local` 환경 변수 설정 (OpenWeatherMap API 키)
+- [x] 텍스처 파일 다운로드 → `public/textures/`
 
 ### Phase 2: 디자인 시스템 구축
 - [ ] `globals.css` - CSS 변수 (컬러, 타이포, 스페이싱)
