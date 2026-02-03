@@ -157,10 +157,10 @@ weather-app/
 - [x] `lib/constants/cities.ts` - 주요 도시 20개 (서울, 도쿄, 뉴욕 등)
 - [x] 날씨별 색상 매핑
 
-### Phase 4: 유틸리티 함수
-- [ ] `lib/three/coordinates.ts` - latLonToVector3 함수
-- [ ] `lib/utils/cn.ts` - clsx + tailwind-merge
-- [ ] 날씨 헬퍼 함수 (색상, 아이콘 매핑)
+### Phase 4: 유틸리티 함수 ✅
+- [x] `lib/three/coordinates.ts` - latLonToVector3 함수
+- [x] `lib/utils.ts` - clsx + tailwind-merge (shadcn/ui 기본 생성)
+- [x] `lib/weather-helpers.ts` - 날씨 헬퍼 함수 (색상, 아이콘 매핑)
 
 ### Phase 5: API 레이어
 - [ ] `lib/api/weather-client.ts` - OpenWeatherMap 클라이언트
