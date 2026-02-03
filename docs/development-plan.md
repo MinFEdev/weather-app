@@ -175,46 +175,46 @@ weather-app/
 - [x] `useWeather.ts` - SWR 기반 패칭
 - [x] `useForecast.ts`
 
-### Phase 7: 기본 UI 컴포넌트
-- [ ] `glass-panel.tsx` - 글래스모피즘 베이스
-- [ ] `header.tsx` - 투명 헤더 + 검색
-- [ ] `sidebar.tsx` - 도시 목록
-- [ ] 로딩/에러 상태 컴포넌트
+### Phase 7: 기본 UI 컴포넌트 ✅
+- [x] `glass-panel.tsx` - 글래스모피즘 베이스
+- [x] `header.tsx` - 투명 헤더 + 검색
+- [x] `sidebar.tsx` - 도시 목록
+- [x] 로딩/에러 상태 컴포넌트
 
-### Phase 8: 3D 지구본 구현
-- [ ] `scene.tsx` - Canvas 설정 (SSR 비활성화)
-- [ ] `earth.tsx` - 구체 + 텍스처 (day, bump)
-- [ ] `atmosphere.tsx` - Fresnel 글로우 셰이더
-- [ ] `clouds.tsx` - 구름 레이어 (별도 회전)
-- [ ] 자동 회전 + OrbitControls
+### Phase 8: 3D 지구본 구현 ✅
+- [x] `scene.tsx` - Canvas 설정 (SSR 비활성화)
+- [x] `earth.tsx` - 구체 + 텍스처 (day, bump)
+- [x] `atmosphere.tsx` - Fresnel 글로우 셰이더
+- [x] `clouds.tsx` - 구름 레이어 (별도 회전)
+- [x] 자동 회전 + OrbitControls
 
-### Phase 9: 도시 마커 시스템
-- [ ] `city-marker.tsx` - 좌표 변환 + 날씨별 색상
-- [ ] `marker-label.tsx` - @react-three/drei Html
-- [ ] 호버/클릭 인터랙션
-- [ ] 카메라 줌인 애니메이션
-- [ ] 현재 위치 펄스 마커
+### Phase 9: 도시 마커 시스템 ✅
+- [x] `city-marker.tsx` - 좌표 변환 + 날씨별 색상
+- [x] `marker-label.tsx` - @react-three/drei Html
+- [x] 호버/클릭 인터랙션
+- [x] 카메라 줌인 애니메이션
+- [x] 현재 위치 펄스 마커
 
-### Phase 10: 날씨 UI 컴포넌트
-- [ ] `weather-card.tsx` - 현재 날씨 (Motion 애니메이션)
-- [ ] `forecast-list.tsx` - 5일 예보
-- [ ] `weather-icon.tsx` - lucide-react 기반
+### Phase 10: 날씨 UI 컴포넌트 ✅
+- [x] `weather-card.tsx` - 현재 날씨 (Motion 애니메이션)
+- [x] `forecast-list.tsx` - 5일 예보
+- [x] `weather-icon.tsx` - lucide-react 기반
 
-### Phase 11: 페이지 구현
-- [ ] `app/page.tsx` - 메인 (서버 컴포넌트 + 초기 데이터)
-- [ ] `app/city/[slug]/page.tsx` - 도시 상세
-- [ ] 페이지 전환 애니메이션
+### Phase 11: 페이지 구현 ✅
+- [x] `app/page.tsx` - 메인 (서버 컴포넌트 + 초기 데이터)
+- [x] `app/city/[slug]/page.tsx` - 도시 상세
+- [x] 페이지 전환 애니메이션
 
-### Phase 12: 날씨 효과 (3D)
-- [ ] `rain-particles.tsx` - 비 파티클
-- [ ] `snow-particles.tsx` - 눈 파티클
-- [ ] 파티클 개수 동적 조정 (모바일 1000, 데스크톱 5000)
+### Phase 12: 날씨 효과 (3D) ✅
+- [x] `rain-particles.tsx` - 비 파티클
+- [x] `snow-particles.tsx` - 눈 파티클
+- [x] 파티클 개수 동적 조정 (모바일 1000, 데스크톱 5000)
 
-### Phase 13: 반응형 & 최적화
-- [ ] 모바일 레이아웃 (햄버거 메뉴, 바텀시트)
-- [ ] 터치 인터랙션 최적화
-- [ ] React Compiler 활성화
-- [ ] 텍스처 압축, 코드 스플리팅
+### Phase 13: 반응형 & 최적화 ✅
+- [x] 모바일 레이아웃 (햄버거 메뉴, 바텀시트)
+- [x] 터치 인터랙션 최적화
+- [x] React Compiler 활성화
+- [x] 텍스처 압축, 코드 스플리팅
 
 ---
 
