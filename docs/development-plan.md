@@ -162,12 +162,12 @@ weather-app/
 - [x] `lib/utils.ts` - clsx + tailwind-merge (shadcn/ui 기본 생성)
 - [x] `lib/weather-helpers.ts` - 날씨 헬퍼 함수 (색상, 아이콘 매핑)
 
-### Phase 5: API 레이어
-- [ ] `lib/api/weather-client.ts` - OpenWeatherMap 클라이언트
-- [ ] `app/api/weather/current/route.ts`
-- [ ] `app/api/weather/forecast/route.ts`
-- [ ] `app/api/weather/bulk/route.ts`
-- [ ] Cache-Control 헤더 (5분 캐싱)
+### Phase 5: API 레이어 ✅
+- [x] `lib/api/weather-client.ts` - OpenWeatherMap 클라이언트
+- [x] `app/api/weather/current/route.ts`
+- [x] `app/api/weather/forecast/route.ts`
+- [x] `app/api/weather/bulk/route.ts`
+- [x] Cache-Control 헤더 (5분 캐싱)
 
 ### Phase 6: 상태 관리 & 훅
 - [ ] Zustand 스토어 4개 구현
