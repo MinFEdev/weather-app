@@ -93,61 +93,67 @@ export function CityDetailContent({
 
         {/* 메인 콘텐츠 */}
         <m.div
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-6 lg:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
         >
-          {/* 현재 날씨 */}
-          <m.div className="min-w-0 lg:col-span-2" variants={staggerItem}>
-            {weather ? (
-              <WeatherCard city={city} weather={weather} className="max-w-none" showDetailLink={false} />
-            ) : (
-              <ErrorState
-                type="api"
-                message="날씨 데이터를 불러올 수 없습니다."
-              />
-            )}
-          </m.div>
+          {/* 왼쪽 영역: 현재 날씨 + 시간별 예보 */}
+          <div className="min-w-0 lg:col-span-2 flex flex-col gap-6">
+            {/* 현재 날씨 */}
+            <m.div className="min-w-0" variants={staggerItem}>
+              {weather ? (
+                <WeatherCard city={city} weather={weather} className="max-w-none" showDetailLink={false} />
+              ) : (
+                <ErrorState
+                  type="api"
+                  message="날씨 데이터를 불러올 수 없습니다."
+                />
+              )}
+            </m.div>
 
-          {/* 5일 예보 */}
-          <m.div className="min-w-0" variants={staggerItem}>
-            {dailyForecasts.length > 0 ? (
-              <ForecastList forecasts={dailyForecasts} />
-            ) : (
-              <ErrorState
-                type="api"
-                message="예보 데이터를 불러올 수 없습니다."
-              />
-            )}
-          </m.div>
+            {/* 시간별 예보 */}
+            <m.div className="min-w-0" variants={staggerItem}>
+              {forecast ? (
+                <HourlyForecast
+                  forecasts={forecast.list}
+                  timezone={forecast.city.timezone}
+                />
+              ) : (
+                <ErrorState
+                  type="api"
+                  message="시간별 예보를 불러올 수 없습니다."
+                />
+              )}
+            </m.div>
+          </div>
 
-          {/* 시간별 예보 */}
-          <m.div className="min-w-0 md:col-span-2 lg:col-span-2" variants={staggerItem}>
-            {forecast ? (
-              <HourlyForecast
-                forecasts={forecast.list}
-                timezone={forecast.city.timezone}
-              />
-            ) : (
-              <ErrorState
-                type="api"
-                message="시간별 예보를 불러올 수 없습니다."
-              />
-            )}
-          </m.div>
+          {/* 오른쪽 영역: 5일 예보 + 온도 변화 차트 */}
+          <div className="min-w-0 flex flex-col gap-6">
+            {/* 5일 예보 */}
+            <m.div className="min-w-0" variants={staggerItem}>
+              {dailyForecasts.length > 0 ? (
+                <ForecastList forecasts={dailyForecasts} />
+              ) : (
+                <ErrorState
+                  type="api"
+                  message="예보 데이터를 불러올 수 없습니다."
+                />
+              )}
+            </m.div>
 
-          {/* 온도 변화 차트 */}
-          <m.div className="min-w-0" variants={staggerItem}>
-            {dailyForecasts.length > 0 ? (
-              <TemperatureChart forecasts={dailyForecasts} />
-            ) : (
-              <ErrorState
-                type="api"
-                message="온도 데이터를 불러올 수 없습니다."
-              />
-            )}
-          </m.div>
+            {/* 온도 변화 차트 */}
+            <m.div className="min-w-0" variants={staggerItem}>
+              {dailyForecasts.length > 0 ? (
+                <TemperatureChart forecasts={dailyForecasts} />
+              ) : (
+                <ErrorState
+                  type="api"
+                  message="온도 데이터를 불러올 수 없습니다."
+                />
+              )}
+            </m.div>
+          </div>
 
           {/* 도시 정보 */}
           <m.div className="min-w-0 md:col-span-2 lg:col-span-3" variants={staggerItem}>
