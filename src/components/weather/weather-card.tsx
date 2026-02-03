@@ -78,7 +78,7 @@ export function WeatherCard({ city, weather, className, showDetailLink = true }:
 
   return (
     <m.div
-      className={cn('w-full max-w-sm', className)}
+      className={cn('w-full md:max-w-sm', className)}
       variants={glassCard}
       initial="hidden"
       animate="visible"

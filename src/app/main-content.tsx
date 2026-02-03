@@ -7,7 +7,9 @@
 
 import { useEffect, useCallback } from 'react';
 import { m } from 'motion/react';
+import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import { Scene } from '@/components/three/scene';
 import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
 import { Header } from '@/components/layout/header';
@@ -103,6 +105,19 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
               isSidebarOpen && 'lg:right-4'
             )}
           >
+            {/* 모바일 닫기 버튼 */}
+            <div className="md:hidden flex justify-end">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setSelectedCity(null)}
+                className="glass-card w-8 h-8 text-starlight hover:text-brass"
+              >
+                <X className="w-4 h-4" />
+                <span className="sr-only">패널 닫기</span>
+              </Button>
+            </div>
+
             {/* 현재 날씨 카드 */}
             {isWeatherLoading || !weather ? (
               <WeatherCardSkeleton />
