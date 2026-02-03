@@ -145,11 +145,11 @@ weather-app/
 - [x] `.env.local` 환경 변수 설정 (OpenWeatherMap API 키)
 - [x] 텍스처 파일 다운로드 → `public/textures/`
 
-### Phase 2: 디자인 시스템 구축
-- [ ] `globals.css` - CSS 변수 (컬러, 타이포, 스페이싱)
-- [ ] `tailwind.config.ts` - 커스텀 테마 확장
-- [ ] 폰트 로딩 (`next/font` - Playfair Display, IBM Plex)
-- [ ] `lib/motion.ts` - Motion 애니메이션 프리셋
+### Phase 2: 디자인 시스템 구축 ✅
+- [x] `globals.css` - CSS 변수 (컬러, 타이포, 스페이싱) + Tailwind v4 @theme 블록
+- [x] 글래스모피즘 유틸리티 (`.glass`, `.glass-card`, `.glass-panel`)
+- [x] 폰트 로딩 (`next/font` - Playfair Display, IBM Plex Sans, IBM Plex Mono)
+- [x] `lib/motion.ts` - Motion 애니메이션 프리셋
 
 ### Phase 3: 타입 & 상수 정의
 - [ ] `types/weather.ts` - WeatherData, ForecastData 타입
