@@ -13,8 +13,35 @@ import { useUIStore } from '@/stores/use-ui-store';
 import { LandmarkModel, FallbackModel } from './landmark-model';
 import { LandmarkBase } from './landmark-base';
 import { LoadingSpinner } from '@/components/layout/loading-state';
-import { ErrorBoundary } from 'react-error-boundary';
 import type { LandmarkSceneProps } from '@/types/landmark';
+
+// 간단한 에러 바운더리 (클래스 컴포넌트)
+import { Component, type ReactNode } from 'react';
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class ModelErrorBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  ErrorBoundaryState
+> {
+  constructor(props: { children: ReactNode; fallback: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
 
 // 모바일 감지
 function useIsMobile() {
@@ -104,11 +131,11 @@ function LandmarkSceneContent({ cityId }: { cityId: string }) {
       <AutoRotateController />
 
       {/* 랜드마크 모델 */}
-      <ErrorBoundary fallback={<FallbackModel />}>
+      <ModelErrorBoundary fallback={<FallbackModel />}>
         <Suspense fallback={<FallbackModel />}>
           <LandmarkModel cityId={cityId} />
         </Suspense>
-      </ErrorBoundary>
+      </ModelErrorBoundary>
 
       {/* 베이스 플랫폼 */}
       <LandmarkBase />

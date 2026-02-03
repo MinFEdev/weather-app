@@ -372,7 +372,7 @@ Sketchfab, Poly Pizza 등에서 다운로드:
 ## 구현 순서 (체크리스트)
 
 ### Step 1: GLB 모델 파일 준비
-- [ ] `public/models/landmarks/` 폴더 생성
+- [x] `public/models/landmarks/` 폴더 생성
 - [ ] Sketchfab/Poly Pizza에서 20개 모델 다운로드
 - [ ] 필요시 gltf-transform으로 최적화 (500KB 이하)
 - [ ] 파일명 통일 (kebab-case.glb)
@@ -390,9 +390,9 @@ Sketchfab, Poly Pizza 등에서 다운로드:
 - [x] 로딩 Suspense 폴백 구현
 
 ### Step 4: 레이아웃 변경
-- [ ] `src/components/weather/desktop-weather-panels.tsx` 작성
-- [ ] `src/components/weather/weather-bottom-sheet.tsx` 작성
-- [ ] `src/app/city/[slug]/city-detail-content.tsx` 수정
+- [x] `src/components/weather/desktop-weather-panels.tsx` 작성
+- [x] `src/components/weather/weather-bottom-sheet.tsx` 작성
+- [x] `src/app/city/[slug]/city-detail-content.tsx` 수정
 
 ### Step 5: 테스트 및 검증
 - [ ] 각 도시 페이지 렌더링 확인 (20개)
