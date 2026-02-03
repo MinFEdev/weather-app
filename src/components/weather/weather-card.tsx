@@ -6,7 +6,9 @@
  */
 
 import { m } from 'motion/react';
+import Link from 'next/link';
 import {
+  ChevronRight,
   Droplets,
   Eye,
   Sunrise,
@@ -220,6 +222,22 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
               </p>
             </div>
           </div>
+        </m.div>
+
+        {/* 상세페이지 링크 */}
+        <m.div className="mt-4" variants={fadeInUp}>
+          <Link
+            href={`/city/${city.id}`}
+            className={cn(
+              'flex items-center justify-center gap-2 w-full py-2.5 rounded-lg',
+              'bg-brass/10 border border-brass/30',
+              'text-brass text-sm font-medium',
+              'hover:bg-brass/20 transition-colors'
+            )}
+          >
+            상세 날씨 보기
+            <ChevronRight className="w-4 h-4" />
+          </Link>
         </m.div>
       </GlassPanel>
     </m.div>

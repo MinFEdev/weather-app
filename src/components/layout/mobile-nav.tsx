@@ -7,7 +7,8 @@
 
 import { useState, useCallback } from 'react';
 import { m, AnimatePresence, useDragControls, PanInfo } from 'motion/react';
-import { Menu, X, Search, MapPin, Settings, ChevronUp } from 'lucide-react';
+import Link from 'next/link';
+import { Search, MapPin, Settings, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { slideInFromBottom, fadeIn, staggerContainer, staggerItem } from '@/lib/motion';
 import { useUIStore } from '@/stores/use-ui-store';
@@ -157,21 +158,30 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
                   >
                     {searchResults.map((city) => (
                       <m.li key={city.id} variants={staggerItem}>
-                        <button
-                          type="button"
-                          onClick={() => handleCityClick(city)}
-                          className="w-full px-4 py-3 text-left hover:bg-white/5 flex items-center gap-3"
-                        >
-                          <MapPin className="w-4 h-4 text-brass" />
-                          <div>
-                            <p className="text-starlight font-medium">
-                              {city.nameKo}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {city.name}, {city.countryKo}
-                            </p>
-                          </div>
-                        </button>
+                        <div className="flex items-center hover:bg-white/5">
+                          <button
+                            type="button"
+                            onClick={() => handleCityClick(city)}
+                            className="flex-1 px-4 py-3 text-left flex items-center gap-3"
+                          >
+                            <MapPin className="w-4 h-4 text-brass" />
+                            <div>
+                              <p className="text-starlight font-medium">
+                                {city.nameKo}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {city.name}, {city.countryKo}
+                              </p>
+                            </div>
+                          </button>
+                          <Link
+                            href={`/city/${city.id}`}
+                            className="p-3 text-muted-foreground hover:text-brass hover:bg-white/10 transition-colors"
+                            onClick={() => setBottomSheetOpen(false)}
+                          >
+                            <ChevronRight className="w-5 h-5" />
+                          </Link>
+                        </div>
                       </m.li>
                     ))}
                   </m.ul>
@@ -194,41 +204,57 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
                       <ul className="space-y-1">
                         {group.cities.map((city) => (
                           <li key={city.id}>
-                            <button
-                              type="button"
-                              onClick={() => handleCityClick(city)}
+                            <div
                               className={cn(
-                                'w-full flex items-center gap-3 px-3 py-3 rounded-lg',
+                                'flex items-center rounded-lg',
                                 'transition-all duration-200',
-                                'active:scale-98 hover:bg-white/5',
                                 selectedCity?.id === city.id &&
-                                  'bg-white/10 border border-brass/30'
+                                'bg-white/10 border border-brass/30'
                               )}
                             >
-                              <MapPin
+                              <button
+                                type="button"
+                                onClick={() => handleCityClick(city)}
                                 className={cn(
-                                  'w-4 h-4',
-                                  selectedCity?.id === city.id
-                                    ? 'text-brass'
-                                    : 'text-muted-foreground'
+                                  'flex-1 flex items-center gap-3 px-3 py-3',
+                                  'active:scale-98 hover:bg-white/5 rounded-l-lg'
                                 )}
-                              />
-                              <div className="flex-1 text-left">
-                                <p
+                              >
+                                <MapPin
                                   className={cn(
-                                    'font-medium',
+                                    'w-4 h-4',
                                     selectedCity?.id === city.id
                                       ? 'text-brass'
-                                      : 'text-starlight'
+                                      : 'text-muted-foreground'
                                   )}
-                                >
-                                  {city.nameKo}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {city.name}
-                                </p>
-                              </div>
-                            </button>
+                                />
+                                <div className="flex-1 text-left">
+                                  <p
+                                    className={cn(
+                                      'font-medium',
+                                      selectedCity?.id === city.id
+                                        ? 'text-brass'
+                                        : 'text-starlight'
+                                    )}
+                                  >
+                                    {city.nameKo}
+                                  </p>
+                                  <p className="text-xs text-muted-foreground">
+                                    {city.name}
+                                  </p>
+                                </div>
+                              </button>
+                              <Link
+                                href={`/city/${city.id}`}
+                                className={cn(
+                                  'p-3 text-muted-foreground hover:text-brass hover:bg-white/10',
+                                  'transition-colors rounded-r-lg'
+                                )}
+                                onClick={() => setBottomSheetOpen(false)}
+                              >
+                                <ChevronRight className="w-5 h-5" />
+                              </Link>
+                            </div>
                           </li>
                         ))}
                       </ul>
