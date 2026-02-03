@@ -5,6 +5,7 @@ import {
   IBM_Plex_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 
 // Display 폰트: 제목, 온도 등 대형 텍스트
 const playfair = Playfair_Display({
@@ -46,7 +47,7 @@ export default function RootLayout({
       <body
         className={`${playfair.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} font-sans antialiased`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

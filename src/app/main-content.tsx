@@ -1,0 +1,160 @@
+'use client';
+
+/**
+ * 메인 페이지 클라이언트 컴포넌트
+ * 3D 씬 + UI 컴포넌트 통합
+ */
+
+import { useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { AnimatePresence, motion } from 'motion/react';
+import { Scene } from '@/components/three/scene';
+import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
+import { Header } from '@/components/layout/header';
+import { Sidebar } from '@/components/layout/sidebar';
+import { WeatherCard } from '@/components/weather/weather-card';
+import { ForecastList } from '@/components/weather/forecast-list';
+import { LoadingSpinner, WeatherCardSkeleton, ForecastListSkeleton } from '@/components/layout/loading-state';
+import { ErrorState } from '@/components/layout/error-state';
+import { CITIES } from '@/lib/constants/cities';
+import { useWeatherStore } from '@/stores/use-weather-store';
+import { useUIStore } from '@/stores/use-ui-store';
+import { useGeolocation } from '@/hooks/use-geolocation';
+import { useWeather } from '@/hooks/use-weather';
+import { useForecast } from '@/hooks/use-forecast';
+import { groupForecastByDay } from '@/lib/weather-helpers';
+import { fadeInUp, slideInFromRight } from '@/lib/motion';
+import type { City } from '@/types/city';
+import type { WeatherData } from '@/types/weather';
+
+interface MainContentProps {
+  initialWeatherData: Record<string, WeatherData>;
+}
+
+export function MainContent({ initialWeatherData }: MainContentProps) {
+  const router = useRouter();
+
+  // 스토어
+  const { selectedCity, setSelectedCity, setWeatherData, getWeatherData } = useWeatherStore();
+  const { isSidebarOpen } = useUIStore();
+
+  // 위치 정보
+  const { requestLocation } = useGeolocation();
+
+  // 선택된 도시의 날씨 및 예보 데이터
+  const { weather, isLoading: isWeatherLoading, error: weatherError } = useWeather(
+    selectedCity ? { lat: selectedCity.lat, lon: selectedCity.lon } : undefined
+  );
+  const { forecast, dailyForecast, isLoading: isForecastLoading, error: forecastError } = useForecast(
+    selectedCity ? { lat: selectedCity.lat, lon: selectedCity.lon } : undefined
+  );
+
+  // 초기 날씨 데이터를 스토어에 설정
+  useEffect(() => {
+    Object.entries(initialWeatherData).forEach(([cityId, data]) => {
+      setWeatherData(cityId, data);
+    });
+  }, [initialWeatherData, setWeatherData]);
+
+  // 컴포넌트 마운트 시 위치 권한 요청
+  useEffect(() => {
+    requestLocation();
+  }, [requestLocation]);
+
+  // 도시 선택 핸들러
+  const handleCitySelect = useCallback(
+    (city: City) => {
+      setSelectedCity(city);
+    },
+    [setSelectedCity]
+  );
+
+  // 도시 상세 페이지 이동
+  const handleCityClick = useCallback(
+    (city: City) => {
+      setSelectedCity(city);
+      // 상세 페이지로 이동하려면 주석 해제
+      // router.push(`/city/${city.id}`);
+    },
+    [setSelectedCity]
+  );
+
+  return (
+    <div className="min-h-screen bg-space overflow-hidden">
+      {/* 3D 씬 */}
+      <Scene>
+        <CityMarkers cities={CITIES} onCityClick={handleCityClick} />
+        <CurrentLocationMarker />
+      </Scene>
+
+      {/* UI 레이어 */}
+      <div className="relative z-10">
+        {/* 헤더 */}
+        <Header onCitySelect={handleCitySelect} />
+
+        {/* 사이드바 */}
+        <Sidebar onCitySelect={handleCitySelect} />
+
+        {/* 날씨 정보 패널 */}
+        <AnimatePresence mode="wait">
+          {selectedCity && (
+            <motion.div
+              key={selectedCity.id}
+              className={`fixed top-20 right-4 bottom-4 w-80 flex flex-col gap-4 overflow-y-auto ${
+                isSidebarOpen ? 'lg:right-4' : 'right-4'
+              }`}
+              variants={slideInFromRight}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              {/* 현재 날씨 카드 */}
+              {isWeatherLoading ? (
+                <WeatherCardSkeleton />
+              ) : weatherError ? (
+                <ErrorState
+                  type="api"
+                  message={weatherError.message}
+                />
+              ) : weather ? (
+                <motion.div variants={fadeInUp}>
+                  <WeatherCard city={selectedCity} weather={weather} />
+                </motion.div>
+              ) : null}
+
+              {/* 5일 예보 */}
+              {isForecastLoading ? (
+                <ForecastListSkeleton />
+              ) : forecastError ? (
+                <ErrorState
+                  type="api"
+                  message={forecastError.message}
+                />
+              ) : dailyForecast && dailyForecast.length > 0 ? (
+                <motion.div variants={fadeInUp}>
+                  <ForecastList forecasts={dailyForecast} />
+                </motion.div>
+              ) : null}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* 선택된 도시가 없을 때 안내 */}
+        {!selectedCity && (
+          <motion.div
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-3"
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+          >
+            <p className="text-sm text-starlight text-center">
+              지구본의 도시 마커를 클릭하거나 사이드바에서 도시를 선택하세요
+            </p>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default MainContent;
