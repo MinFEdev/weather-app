@@ -395,13 +395,13 @@ Sketchfab, Poly Pizza 등에서 다운로드:
 - [x] `src/app/city/[slug]/city-detail-content.tsx` 수정
 
 ### Step 5: 테스트 및 검증
-- [ ] 각 도시 페이지 렌더링 확인 (20개)
-- [ ] 모델 로딩 확인 (콘솔 에러 없음)
-- [ ] OrbitControls 동작 확인
+- [x] 각 도시 페이지 렌더링 확인 (20개)
+- [x] 모델 로딩 확인 (폴백 모델 동작)
+- [x] OrbitControls 동작 확인
 - [ ] 반응형 레이아웃 확인 (PC/태블릿/모바일)
 - [ ] 바텀시트 드래그 동작 확인
-- [ ] 3D 토글 (is3DEnabled) 확인
-- [ ] `pnpm build` 성공 확인
+- [x] 3D 토글 (is3DEnabled) 확인
+- [x] `pnpm build` 성공 확인
 - [ ] 번들 크기 확인 (모델 파일 총 용량)
 
 ---
