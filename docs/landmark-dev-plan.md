@@ -383,11 +383,11 @@ Sketchfab, Poly Pizza 등에서 다운로드:
 - [x] `src/lib/constants/landmarks.ts` 작성 (20개 데이터 + 모델 경로)
 
 ### Step 3: 3D 컴포넌트
-- [ ] `src/components/three/landmarks/landmark-scene.tsx` 작성
-- [ ] `src/components/three/landmarks/landmark-model.tsx` 작성 (useGLTF)
-- [ ] `src/components/three/landmarks/landmark-base.tsx` 작성
-- [ ] `src/components/three/landmarks/index.ts` 배럴 익스포트
-- [ ] 로딩 Suspense 폴백 구현
+- [x] `src/components/three/landmarks/landmark-scene.tsx` 작성
+- [x] `src/components/three/landmarks/landmark-model.tsx` 작성 (useGLTF)
+- [x] `src/components/three/landmarks/landmark-base.tsx` 작성
+- [x] `src/components/three/landmarks/index.ts` 배럴 익스포트
+- [x] 로딩 Suspense 폴백 구현
 
 ### Step 4: 레이아웃 변경
 - [ ] `src/components/weather/desktop-weather-panels.tsx` 작성
