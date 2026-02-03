@@ -5,7 +5,7 @@
  * 에러 메시지 및 재시도 기능 제공
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   AlertCircle,
   RefreshCcw,
@@ -74,7 +74,7 @@ export function ErrorState({
       variant="card"
       className={cn('p-8 max-w-md mx-auto text-center', className)}
     >
-      <motion.div variants={fadeInUp} initial="hidden" animate="visible">
+      <m.div variants={fadeInUp} initial="hidden" animate="visible">
         {/* 아이콘 */}
         <div className="flex justify-center mb-4">
           <div className="p-4 rounded-full bg-destructive/10">
@@ -103,7 +103,7 @@ export function ErrorState({
             다시 시도
           </Button>
         )}
-      </motion.div>
+      </m.div>
     </GlassPanel>
   );
 
@@ -131,7 +131,7 @@ export function InlineError({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       className={cn(
         'flex items-center gap-2 p-3 rounded-lg bg-destructive/10 text-sm',
         className
@@ -150,7 +150,7 @@ export function InlineError({
           <RefreshCcw className="w-4 h-4" />
         </button>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -174,7 +174,7 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       className={cn('text-center py-12', className)}
       variants={fadeInUp}
       initial="hidden"
@@ -199,7 +199,7 @@ export function EmptyState({
           {action.label}
         </Button>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

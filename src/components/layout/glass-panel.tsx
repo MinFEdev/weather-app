@@ -6,7 +6,7 @@
  */
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { motion, type HTMLMotionProps } from 'motion/react';
+import { m, type HTMLMotionProps } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { glassCard, fadeIn } from '@/lib/motion';
 
@@ -69,7 +69,7 @@ export const GlassPanel = forwardRef<HTMLDivElement, GlassPanelProps>(
     }
 
     return (
-      <motion.div
+      <m.div
         ref={ref}
         className={baseClasses}
         variants={hoverable ? glassCard : fadeIn}
@@ -80,7 +80,7 @@ export const GlassPanel = forwardRef<HTMLDivElement, GlassPanelProps>(
         {...props}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 );

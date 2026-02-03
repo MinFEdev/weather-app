@@ -4,7 +4,7 @@
  * 5일 예보 리스트 컴포넌트
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Droplets } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -37,16 +37,16 @@ export function ForecastList({ forecasts, className }: ForecastListProps) {
 
   return (
     <GlassPanel variant="card" className={cn('p-4', className)} animated>
-      <motion.h3
+      <m.h3
         className="font-display text-lg text-starlight mb-4"
         variants={fadeInUp}
         initial="hidden"
         animate="visible"
       >
         5일 예보
-      </motion.h3>
+      </m.h3>
 
-      <motion.ul
+      <m.ul
         className="space-y-2"
         variants={staggerContainer}
         initial="hidden"
@@ -64,7 +64,7 @@ export function ForecastList({ forecasts, className }: ForecastListProps) {
           const maxColor = getTemperatureColor(forecast.tempMax);
 
           return (
-            <motion.li
+            <m.li
               key={index}
               className="flex items-center justify-between py-3 border-b border-white/5 last:border-0"
               variants={staggerItem}
@@ -112,10 +112,10 @@ export function ForecastList({ forecasts, className }: ForecastListProps) {
                   {formatTemperature(tempMin, temperatureUnit)}
                 </span>
               </div>
-            </motion.li>
+            </m.li>
           );
         })}
-      </motion.ul>
+      </m.ul>
     </GlassPanel>
   );
 }
@@ -139,7 +139,7 @@ export function HourlyForecastItem({
   const tempColor = getTemperatureColor(temp);
 
   return (
-    <motion.div
+    <m.div
       className="flex flex-col items-center gap-2 p-3 rounded-lg bg-white/5 min-w-[60px]"
       variants={staggerItem}
     >
@@ -156,7 +156,7 @@ export function HourlyForecastItem({
           </span>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

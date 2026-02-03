@@ -7,7 +7,7 @@
 
 import { useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { Scene } from '@/components/three/scene';
 import { CityMarkers, CurrentLocationMarker } from '@/components/three/markers';
 import { Header } from '@/components/layout/header';
@@ -102,7 +102,7 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
         {/* 날씨 정보 패널 */}
         <AnimatePresence mode="wait">
           {selectedCity && (
-            <motion.div
+            <m.div
               key={selectedCity.id}
               className={`fixed top-20 right-4 bottom-4 w-80 flex flex-col gap-4 overflow-y-auto ${
                 isSidebarOpen ? 'lg:right-4' : 'right-4'
@@ -121,9 +121,9 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
                   message={weatherError.message}
                 />
               ) : weather ? (
-                <motion.div variants={fadeInUp}>
+                <m.div variants={fadeInUp}>
                   <WeatherCard city={selectedCity} weather={weather} />
-                </motion.div>
+                </m.div>
               ) : null}
 
               {/* 5일 예보 */}
@@ -135,17 +135,17 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
                   message={forecastError.message}
                 />
               ) : dailyForecast && dailyForecast.length > 0 ? (
-                <motion.div variants={fadeInUp}>
+                <m.div variants={fadeInUp}>
                   <ForecastList forecasts={dailyForecast} />
-                </motion.div>
+                </m.div>
               ) : null}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* 선택된 도시가 없을 때 안내 */}
         {!selectedCity && (
-          <motion.div
+          <m.div
             className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-3"
             variants={fadeInUp}
             initial="hidden"
@@ -159,7 +159,7 @@ export function MainContent({ initialWeatherData }: MainContentProps) {
                 하단 메뉴에서 도시를 선택하세요
               </span>
             </p>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>

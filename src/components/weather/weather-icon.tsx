@@ -5,7 +5,7 @@
  * lucide-react 기반 날씨 아이콘
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Cloud,
   CloudDrizzle,
@@ -96,7 +96,7 @@ export function WeatherIcon({
   }
 
   return (
-    <motion.div
+    <m.div
       className={cn('relative', showGlow && 'drop-shadow-lg')}
       style={showGlow ? { filter: `drop-shadow(0 0 8px ${color})` } : undefined}
       variants={weatherIconIn}
@@ -104,7 +104,7 @@ export function WeatherIcon({
       animate="visible"
     >
       {iconElement}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -119,13 +119,13 @@ export function AnimatedSunIcon({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       className={cn(sizeClasses[size], className)}
       animate={{ rotate: 360 }}
       transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
     >
       <Sun className="w-full h-full text-weather-clear" />
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -140,7 +140,7 @@ export function AnimatedCloudIcon({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       className={cn(sizeClasses[size], className)}
       animate={{
         x: [0, 5, 0],
@@ -149,7 +149,7 @@ export function AnimatedCloudIcon({
       transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
     >
       <Cloud className="w-full h-full text-weather-cloudy" />
-    </motion.div>
+    </m.div>
   );
 }
 

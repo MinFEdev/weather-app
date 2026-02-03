@@ -6,7 +6,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import {
   Search,
   Menu,
@@ -76,7 +76,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
 
   return (
     <TooltipProvider>
-      <motion.header
+      <m.header
         className={cn(
           'fixed top-0 left-0 right-0 z-50',
           'glass-panel rounded-none border-x-0 border-t-0',
@@ -126,7 +126,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
             {/* 검색 결과 드롭다운 */}
             <AnimatePresence>
               {isSearchFocused && searchResults.length > 0 && (
-                <motion.div
+                <m.div
                   className="absolute top-full left-0 right-0 mt-2 glass-card overflow-hidden"
                   variants={scaleIn}
                   initial="hidden"
@@ -154,7 +154,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -163,7 +163,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
           <div className="flex items-center gap-2">
             {/* 현재 위치 표시 */}
             {userLocation && (
-              <motion.div
+              <m.div
                 className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 text-sm"
                 variants={fadeIn}
                 initial="hidden"
@@ -173,7 +173,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
                 <span className="text-starlight/80">
                   {userLocation.lat.toFixed(2)}, {userLocation.lon.toFixed(2)}
                 </span>
-              </motion.div>
+              </m.div>
             )}
 
             {/* 온도 단위 토글 */}
@@ -224,7 +224,7 @@ export function Header({ onCitySelect, className }: HeaderProps) {
             </Tooltip>
           </div>
         </div>
-      </motion.header>
+      </m.header>
     </TooltipProvider>
   );
 }

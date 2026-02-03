@@ -5,7 +5,7 @@
  * 현재 날씨 정보를 글래스모피즘 카드로 표시
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Droplets,
   Eye,
@@ -73,7 +73,7 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
   const tempColor = getTemperatureColor(weather.main.temp);
 
   return (
-    <motion.div
+    <m.div
       className={cn('w-full max-w-sm', className)}
       variants={glassCard}
       initial="hidden"
@@ -95,7 +95,7 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
         </div>
 
         {/* 온도 */}
-        <motion.div className="mb-4" variants={temperatureReveal}>
+        <m.div className="mb-4" variants={temperatureReveal}>
           <div className="flex items-baseline gap-2">
             <span
               className="font-display text-6xl font-bold"
@@ -110,10 +110,10 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
           <p className="text-sm text-muted-foreground mt-1">
             체감 {formatTemperature(feelsLike, temperatureUnit)}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* 날씨 상태 */}
-        <motion.div className="mb-6" variants={fadeInUp}>
+        <m.div className="mb-6" variants={fadeInUp}>
           <p className="text-lg text-starlight">{getConditionLabel(condition)}</p>
           <p className="text-sm text-muted-foreground">
             {weather.weather[0].description}
@@ -122,17 +122,17 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
             최저 {formatTemperature(tempMin, temperatureUnit)} / 최고{' '}
             {formatTemperature(tempMax, temperatureUnit)}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* 상세 정보 그리드 */}
-        <motion.div
+        <m.div
           className="grid grid-cols-2 gap-4"
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
         >
           {/* 습도 */}
-          <motion.div
+          <m.div
             className="flex items-center gap-3 p-3 rounded-lg bg-white/5"
             variants={staggerItem}
           >
@@ -146,10 +146,10 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
                 {getHumidityLevel(weather.main.humidity)}
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* 바람 */}
-          <motion.div
+          <m.div
             className="flex items-center gap-3 p-3 rounded-lg bg-white/5"
             variants={staggerItem}
           >
@@ -163,10 +163,10 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
                 {getWindDirection(weather.wind.deg)} {getWindSpeedLevel(weather.wind.speed)}
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* 가시거리 */}
-          <motion.div
+          <m.div
             className="flex items-center gap-3 p-3 rounded-lg bg-white/5"
             variants={staggerItem}
           >
@@ -180,10 +180,10 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
                 {getVisibilityLevel(weather.visibility)}
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* 기압 */}
-          <motion.div
+          <m.div
             className="flex items-center gap-3 p-3 rounded-lg bg-white/5"
             variants={staggerItem}
           >
@@ -194,11 +194,11 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
                 {weather.main.pressure} hPa
               </p>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* 일출/일몰 */}
-        <motion.div
+        <m.div
           className="flex justify-between mt-6 pt-4 border-t border-white/10"
           variants={fadeInUp}
         >
@@ -220,9 +220,9 @@ export function WeatherCard({ city, weather, className }: WeatherCardProps) {
               </p>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </GlassPanel>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -251,7 +251,7 @@ export function WeatherCardMini({
   const iconCode = weather.weather[0].icon;
 
   return (
-    <motion.button
+    <m.button
       type="button"
       onClick={onClick}
       className={cn(
@@ -282,7 +282,7 @@ export function WeatherCardMini({
           </span>
         </div>
       </div>
-    </motion.button>
+    </m.button>
   );
 }
 

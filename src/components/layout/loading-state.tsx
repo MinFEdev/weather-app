@@ -5,7 +5,7 @@
  * 전체 페이지 및 섹션 로딩 표시
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fadeIn, pulse } from '@/lib/motion';
@@ -39,7 +39,7 @@ export function LoadingSpinner({
   className,
 }: LoadingStateProps) {
   const content = (
-    <motion.div
+    <m.div
       className={cn(
         'flex flex-col items-center justify-center gap-4',
         fullScreen && 'min-h-screen',
@@ -49,7 +49,7 @@ export function LoadingSpinner({
       initial="hidden"
       animate="visible"
     >
-      <motion.div
+      <m.div
         className="relative"
         animate={{
           rotate: 360,
@@ -61,14 +61,14 @@ export function LoadingSpinner({
         }}
       >
         <Loader2 className={cn(sizeClasses[size], 'text-brass')} />
-      </motion.div>
+      </m.div>
 
       {message && (
         <p className={cn(textSizeClasses[size], 'text-muted-foreground')}>
           {message}
         </p>
       )}
-    </motion.div>
+    </m.div>
   );
 
   if (fullScreen) {
@@ -99,7 +99,7 @@ export function PulseIndicator({
   };
 
   return (
-    <motion.div
+    <m.div
       className="relative"
       style={{
         width: sizePixels[size],
@@ -113,7 +113,7 @@ export function PulseIndicator({
       />
 
       {/* 펄스 링 */}
-      <motion.div
+      <m.div
         className="absolute inset-0 rounded-full"
         style={{
           border: `2px solid ${color}`,
@@ -128,7 +128,7 @@ export function PulseIndicator({
           ease: 'easeOut',
         }}
       />
-    </motion.div>
+    </m.div>
   );
 }
 

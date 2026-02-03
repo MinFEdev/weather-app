@@ -5,7 +5,7 @@
  * 대륙별 도시 목록 표시
  */
 
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { MapPin, ChevronRight, Globe2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -42,7 +42,7 @@ export function Sidebar({ onCitySelect, className }: SidebarProps) {
   return (
     <AnimatePresence mode="wait">
       {isSidebarOpen && (
-        <motion.aside
+        <m.aside
           className={cn(
             'fixed left-0 top-16 bottom-0 w-72 z-40',
             'glass-panel rounded-none border-l-0 border-b-0',
@@ -56,23 +56,23 @@ export function Sidebar({ onCitySelect, className }: SidebarProps) {
         >
           <div className="p-4">
             {/* 헤더 */}
-            <motion.div
+            <m.div
               className="flex items-center gap-2 mb-6"
               variants={fadeIn}
             >
               <Globe2 className="w-5 h-5 text-brass" />
               <h2 className="font-display text-lg text-starlight">세계 도시</h2>
-            </motion.div>
+            </m.div>
 
             {/* 대륙별 도시 목록 */}
-            <motion.div
+            <m.div
               className="space-y-6"
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
             >
               {CITY_GROUPS.map((group) => (
-                <motion.div key={group.continent} variants={staggerItem}>
+                <m.div key={group.continent} variants={staggerItem}>
                   <h3 className="text-sm font-medium text-muted-foreground mb-2 px-2">
                     {group.label}
                   </h3>
@@ -133,11 +133,11 @@ export function Sidebar({ onCitySelect, className }: SidebarProps) {
                       );
                     })}
                   </ul>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.div>
+            </m.div>
           </div>
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );

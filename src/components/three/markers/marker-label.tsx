@@ -5,7 +5,7 @@
  * 3D 공간에 HTML 라벨 렌더링
  */
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Html } from '@react-three/drei';
 import { Cloud, Droplets, Snowflake, Sun, Thermometer } from 'lucide-react';
 import { useWeatherStore } from '@/stores/use-weather-store';
@@ -71,7 +71,7 @@ export function MarkerLabel({ city, offset = [0, 0.08, 0] }: MarkerLabelProps) {
       sprite
       style={{ pointerEvents: 'none' }}
     >
-      <motion.div
+      <m.div
         className="glass-card px-3 py-2 min-w-[120px] whitespace-nowrap"
         variants={markerLabel}
         initial="hidden"
@@ -104,7 +104,7 @@ export function MarkerLabel({ city, offset = [0, 0.08, 0] }: MarkerLabelProps) {
             </div>
           )}
         </div>
-      </motion.div>
+      </m.div>
     </Html>
   );
 }

@@ -6,7 +6,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ArrowLeft, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GlassPanel } from '@/components/layout/glass-panel';
@@ -55,7 +55,7 @@ export function CityDetailContent({
 
       <div className="relative z-10 container mx-auto px-4 py-8">
         {/* 헤더 */}
-        <motion.header
+        <m.header
           className="flex items-center gap-4 mb-8"
           variants={fadeInUp}
           initial="hidden"
@@ -87,17 +87,17 @@ export function CityDetailContent({
               </span>
             </div>
           </div>
-        </motion.header>
+        </m.header>
 
         {/* 메인 콘텐츠 */}
-        <motion.div
+        <m.div
           className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
         >
           {/* 현재 날씨 */}
-          <motion.div className="lg:col-span-2" variants={staggerItem}>
+          <m.div className="lg:col-span-2" variants={staggerItem}>
             {weather ? (
               <WeatherCard city={city} weather={weather} className="max-w-none" />
             ) : (
@@ -106,10 +106,10 @@ export function CityDetailContent({
                 message="날씨 데이터를 불러올 수 없습니다."
               />
             )}
-          </motion.div>
+          </m.div>
 
           {/* 5일 예보 */}
-          <motion.div variants={staggerItem}>
+          <m.div variants={staggerItem}>
             {dailyForecasts.length > 0 ? (
               <ForecastList forecasts={dailyForecasts} />
             ) : (
@@ -118,10 +118,10 @@ export function CityDetailContent({
                 message="예보 데이터를 불러올 수 없습니다."
               />
             )}
-          </motion.div>
+          </m.div>
 
           {/* 추가 정보 */}
-          <motion.div className="md:col-span-2 lg:col-span-3" variants={staggerItem}>
+          <m.div className="md:col-span-2 lg:col-span-3" variants={staggerItem}>
             <GlassPanel variant="card" className="p-6">
               <h2 className="font-display text-xl text-starlight mb-4">
                 도시 정보
@@ -153,8 +153,8 @@ export function CityDetailContent({
                 )}
               </div>
             </GlassPanel>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence, useDragControls, PanInfo } from 'motion/react';
+import { m, AnimatePresence, useDragControls, PanInfo } from 'motion/react';
 import { Menu, X, Search, MapPin, Settings, ChevronUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { slideInFromBottom, fadeIn, staggerContainer, staggerItem } from '@/lib/motion';
@@ -104,7 +104,7 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
         {isBottomSheetOpen && (
           <>
             {/* 배경 오버레이 */}
-            <motion.div
+            <m.div
               className="md:hidden fixed inset-0 bg-black/60 z-50"
               variants={fadeIn}
               initial="hidden"
@@ -114,7 +114,7 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
             />
 
             {/* 시트 콘텐츠 */}
-            <motion.div
+            <m.div
               className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-panel rounded-t-3xl max-h-[85vh] overflow-hidden"
               variants={slideInFromBottom}
               initial="hidden"
@@ -149,14 +149,14 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
 
                 {/* 검색 결과 */}
                 {searchResults.length > 0 && (
-                  <motion.ul
+                  <m.ul
                     className="mt-2 glass-card overflow-hidden"
                     variants={staggerContainer}
                     initial="hidden"
                     animate="visible"
                   >
                     {searchResults.map((city) => (
-                      <motion.li key={city.id} variants={staggerItem}>
+                      <m.li key={city.id} variants={staggerItem}>
                         <button
                           type="button"
                           onClick={() => handleCityClick(city)}
@@ -172,22 +172,22 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
                             </p>
                           </div>
                         </button>
-                      </motion.li>
+                      </m.li>
                     ))}
-                  </motion.ul>
+                  </m.ul>
                 )}
               </div>
 
               {/* 도시 목록 (스크롤) */}
               <div className="overflow-y-auto max-h-[60vh] px-4 pb-safe">
-                <motion.div
+                <m.div
                   className="space-y-6"
                   variants={staggerContainer}
                   initial="hidden"
                   animate="visible"
                 >
                   {CITY_GROUPS.map((group) => (
-                    <motion.div key={group.continent} variants={staggerItem}>
+                    <m.div key={group.continent} variants={staggerItem}>
                       <h3 className="text-sm font-medium text-muted-foreground mb-2 px-2">
                         {group.label}
                       </h3>
@@ -232,11 +232,11 @@ export function MobileBottomSheet({ onCitySelect }: MobileNavProps) {
                           </li>
                         ))}
                       </ul>
-                    </motion.div>
+                    </m.div>
                   ))}
-                </motion.div>
+                </m.div>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>

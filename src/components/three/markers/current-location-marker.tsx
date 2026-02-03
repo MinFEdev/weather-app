@@ -9,7 +9,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Navigation } from 'lucide-react';
 import { latLonToVector3 } from '@/lib/three/coordinates';
 import { useLocationStore } from '@/stores/use-location-store';
@@ -112,7 +112,7 @@ export function CurrentLocationMarker({
         sprite
         style={{ pointerEvents: 'none' }}
       >
-        <motion.div
+        <m.div
           className="glass-card px-3 py-1.5 flex items-center gap-2 whitespace-nowrap"
           variants={markerLabel}
           initial="hidden"
@@ -120,7 +120,7 @@ export function CurrentLocationMarker({
         >
           <Navigation className="w-3.5 h-3.5 text-gold" />
           <span className="text-xs text-starlight font-medium">내 위치</span>
-        </motion.div>
+        </m.div>
       </Html>
     </group>
   );
