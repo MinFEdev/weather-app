@@ -169,11 +169,11 @@ weather-app/
 - [x] `app/api/weather/bulk/route.ts`
 - [x] Cache-Control 헤더 (5분 캐싱)
 
-### Phase 6: 상태 관리 & 훅
-- [ ] Zustand 스토어 4개 구현
-- [ ] `useGeolocation.ts` - 위치 권한 + 에러 처리
-- [ ] `useWeather.ts` - SWR 기반 패칭
-- [ ] `useForecast.ts`
+### Phase 6: 상태 관리 & 훅 ✅
+- [x] Zustand 스토어 4개 구현
+- [x] `useGeolocation.ts` - 위치 권한 + 에러 처리
+- [x] `useWeather.ts` - SWR 기반 패칭
+- [x] `useForecast.ts`
 
 ### Phase 7: 기본 UI 컴포넌트
 - [ ] `glass-panel.tsx` - 글래스모피즘 베이스
